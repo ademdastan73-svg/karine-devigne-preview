@@ -259,6 +259,19 @@ footer .brand b{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 #cadeau,section{overflow-x:clip}
 @media (max-width:820px){.gift{grid-template-columns:1fr}.voucher{transform:rotate(-1deg)}}
+
+/* ---- oeuvres autour de l'arche ---- */
+.hero{overflow-x:clip}
+.oeuvre{position:absolute;margin:0;z-index:3;background:#fbf6ee;padding:6px 6px 22px;border-radius:999px 999px 14px 14px;box-shadow:0 18px 34px -14px rgba(60,30,15,.45);width:clamp(84px,9vw,124px)}
+.oeuvre img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 10px 10px;display:block}
+.oeuvre figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-family:var(--serif,Georgia),serif;font-style:italic;font-size:12px;color:var(--terre,#a9573a);white-space:nowrap}
+.c1{left:-19%;top:2%;transform:rotate(-7deg)}
+.c2{left:-24%;top:38%;transform:rotate(5deg)}
+.c3{left:40%;bottom:-11%;transform:rotate(-3deg)}
+.c4{right:-7%;top:24%;transform:rotate(7deg)}
+.c5{right:-9%;bottom:8%;transform:rotate(-6deg)}
+.seal{z-index:4}.pebble{z-index:4}
+@media (max-width:900px){.oeuvre{width:74px}.c1{left:-10%}.c2{left:-12%}.c4{right:-3%}.c5{display:none}}
 </style>
 </head>
 <body>
@@ -292,7 +305,7 @@ footer .brand b{color:#fff}
     <div class="arch rv">
       <div class="ph"><img src="img/tournage-vase.jpg" width="1302" height="1200" alt="Mains couvertes de barbotine montant un vase en terre sur le tour de potier, à l'atelier de Karine Devigne"></div>
       <div class="pebble"><img src="img/ptits-potes.jpg" width="1600" height="1369" alt="Karine Devigne souriante, tenant un de ses P'tits Potes, petits pots en terre cuite à visage"></div>
-      <div class="seal"><div><b>Artisan d'Art</b>Chambre de Métiers du Var</div></div>
+      <figure class="oeuvre c1" aria-hidden="true"><img src="img/craquelee-rouge.jpg" alt=""><figcaption>Les Craquelées</figcaption></figure><figure class="oeuvre c2" aria-hidden="true"><img src="img/geisha.jpg" alt=""><figcaption>Geisha</figcaption></figure><figure class="oeuvre c3" aria-hidden="true"><img src="img/lion.jpg" alt=""><figcaption>Lion</figcaption></figure><figure class="oeuvre c4" aria-hidden="true"><img src="img/colombe.jpg" alt=""><figcaption>Colombe</figcaption></figure><figure class="oeuvre c5" aria-hidden="true"><img src="img/craquelee-turquoise.jpg" alt=""><figcaption>Craquelée turquoise</figcaption></figure><div class="seal"><div><b>Artisan d'Art</b>Chambre de Métiers du Var</div></div>
     </div>
   </div>
   <div class="wrap facts">
@@ -891,6 +904,20 @@ document.querySelectorAll('.choice .tbtn').forEach(function(b){
   b.addEventListener('click',function(){ document.querySelectorAll('.choice .tbtn').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); choice=b.dataset.c; mailLink(); });
 });
 mailLink();
+})();
+
+/* ---- oeuvres: fly in, float ---- */
+(function(){
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=gsap.utils.toArray('.oeuvre');
+  gsap.from(els,{x:function(i){return [-520,-520,0,520,520][i]},y:function(i){return [-120,120,300,-120,120][i]},rotation:function(i){return i<2?-60:(i==2?0:60)},scale:.4,opacity:0,duration:1.1,ease:'back.out(1.4)',stagger:.13,delay:.6,onComplete:function(){}});
+  els.forEach(function(e,i){
+    gsap.to(e,{y:'+='+(8+i%3*4),duration:2.2+i*.3,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8+i*.1});
+  });
+  if(window.ScrollTrigger){
+    els.forEach(function(e,i){gsap.to(e,{yPercent:-(30+i*12),ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})});
+    gsap.to('.hero .arch .ph img',{scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  }
 })();
 </script>
 </body>
